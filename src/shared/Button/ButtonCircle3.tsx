@@ -1,8 +1,7 @@
 import type { ButtonHTMLAttributes } from 'react';
 import React from 'react';
 
-export interface ButtonCircleProps
-  extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonCircleProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   size?: string;
 }
 
