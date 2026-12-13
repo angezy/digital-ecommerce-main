@@ -12,9 +12,10 @@ import PopluarCategoriesSection from '@/components/home/sections/PopluarCategori
 import { categoriesData } from '@/data/content';
 
 type PageProps = {
-  params: { slug: string };
+params: Promise<{ slug: string }>;
 };
-const CollectionPage: FC<PageProps> = ({ params }) => {
+const CollectionPage: FC<PageProps> = async props => {
+  const params = await props.params;
   const slug = pathOr('', ['slug'], params);
 
   const catalogData = categoriesData.find((item) => item.slug === slug);

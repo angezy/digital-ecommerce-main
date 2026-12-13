@@ -10,15 +10,16 @@ import { blogs } from '@/data/content';
 import ButtonLink from '@/shared/Button/ButtonLink';
 
 type PageProps = {
-  params: { slug: string };
-  searchParams: { [key: string]: string | string[] | undefined };
+params: Promise<{ slug: string }>;
+searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
 const getBlogData = (slug: string) => {
   return blogs.find((item) => item.slug === slug);
 };
 
-const page: FC<PageProps> = ({ params }) => {
+const page: FC<PageProps> = async props => {
+  const params = await props.params;
   const selectedBlog = getBlogData(pathOr('', ['slug'], params));
 
   const breadcrumbItems = [
